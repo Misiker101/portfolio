@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Misiker Kassahun Zewde — AI / Machine Learning Engineer</title>
+<meta name="description" content="Misiker Kassahun Zewde — MSc AI graduate specializing in deep learning, computer vision and NLP. Portfolio of Amharic OCR, RAG, ASR and NMT projects." />
+
+<!-- ================================================================
+  PLACEHOLDER: Open Graph preview image (shown when you share the link
+  on LinkedIn/Twitter/Slack). Replace assets/misc/og-cover.png with a
+  1200x630 image (e.g. a screenshot of this site, or your headshot on
+  the dark background).
+================================================================= -->
+<meta property="og:title" content="Misiker Kassahun Zewde — AI / ML Engineer" />
+<meta property="og:description" content="Deep learning, computer vision & NLP portfolio." />
+<meta property="og:image" content="assets/misc/og-cover.png" />
+<meta property="og:type" content="website" />
+
+<link rel="icon" href="data:," />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a href="#top" class="nav__mark">MKZ<span class="dot">.</span></a>
+  <nav class="nav__links">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <a class="nav__cta" href="assets/misc/Misiker_Zewde_CV.pdf" target="_blank" rel="noopener">Résumé ↗</a>
+  <button class="nav__burger" id="burger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+</header>
+
+<main id="top">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero">
+    <p class="hero__eyebrow"><span class="mono">01001101</span> — decoding intelligence from data</p>
+    <h1 class="hero__title">
+      <span class="scan-line" id="scanTitle">Misiker Kassahun Zewde</span>
+    </h1>
+    <p class="hero__role">AI / Machine Learning Engineer — Computer Vision · NLP · Mobile AI</p>
+    <p class="hero__desc">
+      MSc in Artificial Intelligence building systems that read handwriting,
+      diagnose crops, and answer questions from research papers — end to end, from raw pixels
+      and audio to production-ready mobile and API interfaces.
+    </p>
+    <div class="hero__actions">
+      <a href="#work" class="btn btn--primary">See my work</a>
+      <a href="#contact" class="btn btn--ghost">Get in touch</a>
+    </div>
+    <div class="hero__stats">
+      <div><span class="mono stat-num">2.58%</span><span class="stat-label">CER on 29,947-image Amharic OCR dataset</span></div>
+      <div><span class="mono stat-num">+49.4%</span><span class="stat-label">MRR lift on a hybrid RAG retrieval pipeline</span></div>
+      <div><span class="mono stat-num">3.98/4.0</span><span class="stat-label">GPA, MSc Artificial Intelligence</span></div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="about" id="about">
+    <div class="section-head">
+      <span class="mono eyebrow">About me</span>
+      <h2>Summary</h2>
+    </div>
+    <div class="about__grid">
+      
+      <div class="about__photo">
+        <img src="assets/misc/headshot.jpg" alt="Portrait of Misiker Kassahun Zewde" onerror="this.classList.add('img-missing')" />
+        <span class="img-missing__label">Add headshot.jpg<br><small>assets/misc/headshot.jpg · 800×800px</small></span>
+      </div>
+      <div class="about__text">
+        <p>
+          I'm an MSc Artificial Intelligence graduate from Jimma University (Gold Medalist,
+          Top Project Award) working across deep learning, computer vision and NLP. My
+          strongest work is on <strong>Amharic handwritten text recognition</strong> a
+          low-resource language problem most off-the-shelf models ignore, where I built a
+          hybrid CNN + Vision Transformer system on a self-curated dataset of ~30,000
+          handwritten text lines.
+        </p>
+        <p>
+          I like projects that go all the way to a real interface: a Flutter app, an API a
+          user can actually call, a chat window someone can query. Recently that's meant
+          retrieval-augmented generation for academic literature, speech recognition across
+          accents, and a CNN pipeline that helps farmers diagnose coffee plant disease from a
+          phone camera.
+        </p>
+        <ul class="about__facts">
+          <li><span class="mono">Base</span> Jimma, Ethiopia </li>
+          <li><span class="mono">Focus</span> Computer Vision, NLP, Applied Deep Learning</li>
+          <li><span class="mono">Stack</span> PyTorch, TensorFlow, LangChain, Flutter</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section class="work" id="work">
+    <div class="section-head">
+      <span class="mono eyebrow">selected work</span>
+      <h2>Projects</h2>
+      <p class="section-sub">Click any project to see it in action — screenshots, a demo clip.</p>
+    </div>
+
+    <div class="project-grid" id="projectGrid"><!-- populated by js/script.js --></div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="timeline-section" id="experience">
+    <div class="section-head">
+      <span class="mono eyebrow">education & experience</span>
+      <h2>Track record.</h2>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline__item">
+        <div class="timeline__date mono">Sep 2023 — Jan 2026</div>
+        <div class="timeline__body">
+          <h3>Mobile &amp; AI Developer</h3>
+          <p class="timeline__org">Jimma University Data Science Hub</p>
+          <ul>
+            <li>Led dataset preparation, cleaning and annotation, establishing high-quality training data for model optimization.</li>
+            <li>Co-developed a CNN-based deep learning architecture in TensorFlow/Python to classify coffee plant diseases from leaf imagery.</li>
+            <li>Designed and built the mobile client UI connecting end users to the AI backend.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline__item">
+        <div class="timeline__date mono">Oct 2023 — Jun 2026</div>
+        <div class="timeline__body">
+          <h3>MSc, Artificial Intelligence</h3>
+          <p class="timeline__org">Jimma University · GPA 3.98 / 4.00</p>
+          <p>Gold Medalist &amp; Top Project Award, Faculty of Computing &amp; Informatics.</p>
+        </div>
+      </div>
+
+      <div class="timeline__item">
+        <div class="timeline__date mono">Oct 2019 — Jul 2023</div>
+        <div class="timeline__body">
+          <h3>BSc, Computer Science</h3>
+          <p class="timeline__org">Jimma University · GPA 3.81 / 4.00</p>
+        </div>
+      </div>
+
+      <div class="timeline__item">
+        <div class="timeline__date mono">Oct 2019 — Jun 2025</div>
+        <div class="timeline__body">
+          <h3>BA, Management</h3>
+          <p class="timeline__org">Jimma University</p>
+        </div>
+      </div>
+
+      <div class="timeline__item">
+        <div class="timeline__date mono">Oct — Dec 2022</div>
+        <div class="timeline__body">
+          <h3>Huawei Seeds for the Future Program</h3>
+          <p class="timeline__org">Huawei</p>
+          <p>Coursework in 5G, AI, Digital Power and Cloud Computing; competed in the Global Tech4Good competition.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="achievements">
+      <h3 class="mono achievements__title">Achievements</h3>
+      <div class="achievements__grid">
+        <div class="achv"><span class="achv__year mono">2023</span>1st Place Winner &amp; Gold Medalist — Faculty of Computing &amp; Informatics, Jimma University</div>
+        <div class="achv"><span class="achv__year mono">2023</span>Outstanding Final Year Project — Top Project Award, Jimma University</div>
+        <div class="achv"><span class="achv__year mono">2023</span>Master's Scholarship Recipient — Jimma University</div>
+        <div class="achv"><span class="achv__year mono">2023</span>Outstanding Contribution Certificate — Jimma University backup system</div>
+        <div class="achv"><span class="achv__year mono">2023</span>Recommendation Letter for Exceptional Grade — Jimma University Academic President</div>
+        <div class="achv"><span class="achv__year mono">2022</span>Huawei Seeds for the Future Certificate</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section class="skills" id="skills">
+    <div class="section-head">
+      <span class="mono eyebrow">Skills</span>
+      <h2>What I build with.</h2>
+    </div>
+    <div class="skills__grid">
+      <div class="skill-card">
+        <h3 class="mono">Languages</h3>
+        <div class="tags"><span>Python</span><span>Java</span><span>C++</span><span>Dart</span><span>SQL</span></div>
+      </div>
+      <div class="skill-card">
+        <h3 class="mono">ML / Deep Learning</h3>
+        <div class="tags"><span>PyTorch</span><span>TensorFlow</span><span>OpenCV</span><span>Scikit-learn</span><span>Vision Transformers</span></div>
+      </div>
+      <div class="skill-card">
+        <h3 class="mono">NLP / LLM Tooling</h3>
+        <div class="tags"><span>LangChain</span><span>Hugging Face</span><span>Gemini API</span><span>RAG</span><span>BM25</span></div>
+      </div>
+      <div class="skill-card">
+        <h3 class="mono">Data</h3>
+        <div class="tags"><span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>MySQL</span><span>MongoDB</span><span>Chroma</span><span>Pinecone</span></div>
+      </div>
+      <div class="skill-card">
+        <h3 class="mono">Mobile / Deployment</h3>
+        <div class="tags"><span>Flutter</span><span>Google ML Kit</span><span>Uvicorn / FastAPI</span></div>
+      </div>
+      <div class="skill-card">
+        <h3 class="mono">Working style</h3>
+        <div class="tags"><span>Problem Solving</span><span>Leadership</span><span>Communication</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="contact" id="contact">
+    <div class="contact__inner">
+      <span class="mono eyebrow">let's talk</span>
+      <h2>Open to remote AI/ML roles.</h2>
+      <p>The fastest way to reach me is email — I usually reply within a day.</p>
+      <div class="contact__links">
+        <a href="mailto:misikerkassahun9b36@gmail.com" class="btn btn--primary">misikerkassahun9b36@gmail.com</a>
+      </div>
+      <div class="contact__socials">
+        <a href="https://www.linkedin.com/in/misiker-kassahun-62a5a319b/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/Misiker101" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="tel:+251935161614">+251 935 161 614</a>
+        <span>Jimma, Ethiopia</span>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Misiker Kassahun Zewde.</span>
+  </footer>
+</main>
+
+<!-- ============ PROJECT MODAL ============ -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal__backdrop" id="modalBackdrop"></div>
+  <div class="modal__panel">
+    <button class="modal__close" id="modalClose" aria-label="Close">✕</button>
+    <div class="modal__media" id="modalMedia"><!-- image or video injected here --></div>
+    <div class="modal__content">
+      <span class="mono modal__tag" id="modalTag"></span>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+      <ul class="modal__bullets" id="modalBullets"></ul>
+      <div class="modal__links" id="modalLinks"></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
