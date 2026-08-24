@@ -1,6 +1,31 @@
 
 const PROJECTS = [
   {
+    tag: "MLOps · Computer Vision",
+    title: "CoffeeGuard End-to-End MLOps Platform",
+    short: "Photo of a coffee leaf in, disease diagnosis out, a fully deployed, monitored ML system, not just a notebook.",
+    desc: "A production-style ML system built to close the gap between 'a model that classifies leaf photos' and 'a system a stranger can rely on.' A PyTorch classifier is served over a FastAPI backend, containerized, deployed via an automated CI/CD pipeline, and monitored for real-world data drift — with a Flutter mobile client on top.",
+    bullets: [
+      "Trained an EfficientNet-B0 classifier (PyTorch, transfer learning) on a 5-class coffee leaf disease dataset 91.3% validation accuracy.",
+      "Built a FastAPI inference service with request logging, containerized with Docker, deployed to Render via GitHub Actions CI/CD (test → build → publish to GHCR → deploy).",
+      "Added MLOps practices: experiment tracking (MLflow), data versioning (DVC), automated tests (pytest), and production data-drift monitoring (Evidently AI) with a live Streamlit dashboard.",
+      "Built a companion Flutter mobile client that consumes the deployed API for real-time diagnosis and care guidance from a photo."
+    ],
+    stack: ["PyTorch", "FastAPI", "Docker", "GitHub Actions", "MLflow", "DVC", "Flutter"],
+    thumb: "assets/projects/coffethumb.png",
+    media: {
+      type: "gallery",
+      src: [
+        "assets/projects/coffeeguard-1-home.jpg",
+        "assets/projects/coffeeguard-2-loading.jpg",
+        "assets/projects/coffeeguard-3-gallery.jpg",
+        "assets/projects/coffeeguard-4-result.jpg"
+      ]
+    },
+    repo: "https://github.com/Misiker101/coffeeguard",
+    demo: "https://coffeeguard-rapy.onrender.com"
+  },
+  {
     tag: "Computer Vision · NLP",
     title: "Amharic Handwritten Text Recognition",
     short: "Hybrid CNN + Vision Transformer system reading handwritten Amharic text lines.",
@@ -85,7 +110,9 @@ const PROJECTS = [
 const grid = document.getElementById('projectGrid');
 
 function mediaBadgeLabel(p){
-  return p.media.type === 'video' ? '▶ watch demo' : 'view screenshots';
+  if (p.media.type === 'video') return '▶ watch demo';
+  if (p.media.type === 'gallery') return `view screenshots`;
+  return 'view screenshots';
 }
 
 PROJECTS.forEach((p, i) => {
@@ -130,11 +157,24 @@ function openModal(i){
   modalDesc.textContent = p.desc;
   modalBullets.innerHTML = p.bullets.map(b => `<li>${b}</li>`).join('');
 
-  modalMedia.innerHTML = p.media.type === 'video'
-    ? `<video src="${p.media.src}" controls playsinline poster="${p.thumb}"
-        onerror="this.closest('.modal__media').innerHTML='<span class=&quot;img-missing__label&quot; style=&quot;display:flex;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;gap:6px;&quot;>Add demo video<br><small>${p.media.src}</small></span>'"></video>`
-    : `<img src="${p.media.src}" alt="${p.title} screenshot"
+  if (p.media.type === 'video') {
+    modalMedia.className = 'modal__media';
+    modalMedia.innerHTML = `<video src="${p.media.src}" controls playsinline poster="${p.thumb}"
+        onerror="this.closest('.modal__media').innerHTML='<span class=&quot;img-missing__label&quot; style=&quot;display:flex;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;gap:6px;&quot;>Add demo video<br><small>${p.media.src}</small></span>'"></video>`;
+  } else if (p.media.type === 'gallery') {
+    // Multiple screenshots (e.g. a mobile app flow) — shown as a
+    // horizontally scrollable filmstrip so nothing gets cropped,
+    // portrait phone screenshots included.
+    modalMedia.className = 'modal__media modal__media--gallery';
+    modalMedia.innerHTML = p.media.src.map((src, idx) => `
+      <img src="${src}" alt="${p.title} screenshot ${idx + 1}" loading="lazy"
+        onerror="this.classList.add('img-missing')" />
+    `).join('');
+  } else {
+    modalMedia.className = 'modal__media';
+    modalMedia.innerHTML = `<img src="${p.media.src}" alt="${p.title} screenshot"
         onerror="this.classList.add('img-missing'); this.insertAdjacentHTML('afterend','<span class=&quot;img-missing__label&quot; style=&quot;display:flex;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;gap:6px;&quot;>Add full screenshot<br><small>${p.media.src}</small></span>')" />`;
+  }
 
   modalLinks.innerHTML = '';
   if (p.repo) modalLinks.innerHTML += `<a class="btn btn--ghost" href="${p.repo}" target="_blank" rel="noopener">Code ↗</a>`;
