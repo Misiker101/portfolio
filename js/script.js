@@ -138,6 +138,41 @@ PROJECTS.forEach((p, i) => {
   card.addEventListener('click', () => openModal(i));
   grid.appendChild(card);
 });
+let currentGallery = null;   // array of image paths, or null if current project isn't a gallery
+let currentGalleryTitle = '';
+let currentGalleryIndex = 0;
+
+function renderGalleryImage(){
+  const src = currentGallery[currentGalleryIndex];
+  const isFirst = currentGalleryIndex === 0;
+  const isLast = currentGalleryIndex === currentGallery.length - 1;
+
+  modalMedia.innerHTML = `
+    <img src="${src}" alt="${currentGalleryTitle} screenshot ${currentGalleryIndex + 1}"
+      onerror="this.classList.add('img-missing')" />
+    <button type="button" class="gallery-arrow gallery-arrow--prev" aria-label="Previous screenshot" ${isFirst ? 'disabled' : ''}>&#8249;</button>
+    <button type="button" class="gallery-arrow gallery-arrow--next" aria-label="Next screenshot" ${isLast ? 'disabled' : ''}>&#8250;</button>
+    <div class="gallery-dots">
+      ${currentGallery.map((_, i) => `<span class="gallery-dot${i === currentGalleryIndex ? ' is-active' : ''}"></span>`).join('')}
+    </div>
+    <span class="gallery-count mono">${currentGalleryIndex + 1} / ${currentGallery.length}</span>
+  `;
+
+  modalMedia.querySelector('.gallery-arrow--prev').addEventListener('click', showPrevImage);
+  modalMedia.querySelector('.gallery-arrow--next').addEventListener('click', showNextImage);
+}
+
+function showPrevImage(){
+  if (!currentGallery || currentGalleryIndex === 0) return;
+  currentGalleryIndex -= 1;
+  renderGalleryImage();
+}
+
+function showNextImage(){
+  if (!currentGallery || currentGalleryIndex === currentGallery.length - 1) return;
+  currentGalleryIndex += 1;
+  renderGalleryImage();
+}
 
 /* =========================================================
    MODAL
@@ -158,19 +193,20 @@ function openModal(i){
   modalBullets.innerHTML = p.bullets.map(b => `<li>${b}</li>`).join('');
 
   if (p.media.type === 'video') {
+    currentGallery = null;
     modalMedia.className = 'modal__media';
     modalMedia.innerHTML = `<video src="${p.media.src}" controls playsinline poster="${p.thumb}"
         onerror="this.closest('.modal__media').innerHTML='<span class=&quot;img-missing__label&quot; style=&quot;display:flex;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;gap:6px;&quot;>Add demo video<br><small>${p.media.src}</small></span>'"></video>`;
   } else if (p.media.type === 'gallery') {
-    // Multiple screenshots (e.g. a mobile app flow) — shown as a
-    // horizontally scrollable filmstrip so nothing gets cropped,
-    // portrait phone screenshots included.
+    // Multiple screenshots (e.g. a mobile app flow) — shown one at a
+    // time with clickable arrows + arrow-key navigation, not a scroll strip.
+    currentGallery = p.media.src;
+    currentGalleryTitle = p.title;
+    currentGalleryIndex = 0;
     modalMedia.className = 'modal__media modal__media--gallery';
-    modalMedia.innerHTML = p.media.src.map((src, idx) => `
-      <img src="${src}" alt="${p.title} screenshot ${idx + 1}" loading="lazy"
-        onerror="this.classList.add('img-missing')" />
-    `).join('');
+    renderGalleryImage();
   } else {
+    currentGallery = null;
     modalMedia.className = 'modal__media';
     modalMedia.innerHTML = `<img src="${p.media.src}" alt="${p.title} screenshot"
         onerror="this.classList.add('img-missing'); this.insertAdjacentHTML('afterend','<span class=&quot;img-missing__label&quot; style=&quot;display:flex;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;gap:6px;&quot;>Add full screenshot<br><small>${p.media.src}</small></span>')" />`;
@@ -189,11 +225,17 @@ function closeModal(){
   modal.classList.remove('is-open');
   modal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
+  currentGallery = null;
 }
 
 document.getElementById('modalClose').addEventListener('click', closeModal);
 document.getElementById('modalBackdrop').addEventListener('click', closeModal);
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+  if (!modal.classList.contains('is-open') || !currentGallery) return;
+  if (e.key === 'ArrowLeft') showPrevImage();
+  if (e.key === 'ArrowRight') showNextImage();
+});
 
 /* =========================================================
    NAV: mobile burger + smooth-scroll close
