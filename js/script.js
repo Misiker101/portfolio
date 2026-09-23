@@ -4,7 +4,7 @@ const PROJECTS = [
     tag: "MLOps · Computer Vision",
     title: "CoffeeGuard End-to-End MLOps Platform",
     short: "Photo of a coffee leaf in, disease diagnosis out, a fully deployed, monitored ML system, not just a notebook.",
-    desc: "A production-style ML system built to close the gap between 'a model that classifies leaf photos' and 'a system a stranger can rely on.' A PyTorch classifier is served over a FastAPI backend, containerized, deployed via an automated CI/CD pipeline, and monitored for real-world data drift — with a Flutter mobile client on top.",
+    desc: "•	Built and deployed CoffeeGuard, a coffee leaf disease classification with an end-to-end MLOps pipeline (PyTorch, FastAPI, Docker, GitHub Actions CI/CD, MLflow, Evidently AI) with a Flutter client. A PyTorch classifier is served over a FastAPI backend, containerized, deployed via an automated CI/CD pipeline.",
     bullets: [
       "Trained an EfficientNet-B0 classifier (PyTorch, transfer learning) on a 5-class coffee leaf disease dataset 91.3% validation accuracy.",
       "Built a FastAPI inference service with request logging, containerized with Docker, deployed to Render via GitHub Actions CI/CD (test → build → publish to GHCR → deploy).",
