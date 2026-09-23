@@ -4,7 +4,7 @@ const PROJECTS = [
     tag: "MLOps · Computer Vision",
     title: "CoffeeGuard End-to-End MLOps Platform",
     short: "Photo of a coffee leaf in, disease diagnosis out, a fully deployed, monitored ML system, not just a notebook.",
-    desc: "•	Built and deployed CoffeeGuard, a coffee leaf disease classification with an end-to-end MLOps pipeline (PyTorch, FastAPI, Docker, GitHub Actions CI/CD, MLflow, Evidently AI) with a Flutter client. A PyTorch classifier is served over a FastAPI backend, containerized, deployed via an automated CI/CD pipeline.",
+    desc: "Built and deployed CoffeeGuard, a coffee leaf disease classification with an end-to-end MLOps pipeline (PyTorch, FastAPI, Docker, GitHub Actions CI/CD, MLflow, Evidently AI) with a Flutter client. A PyTorch classifier is served over a FastAPI backend, containerized, deployed via an automated CI/CD pipeline.",
     bullets: [
       "Trained an EfficientNet-B0 classifier (PyTorch, transfer learning) on a 5-class coffee leaf disease dataset 91.3% validation accuracy.",
       "Built a FastAPI inference service with request logging, containerized with Docker, deployed to Render via GitHub Actions CI/CD (test → build → publish to GHCR → deploy).",
@@ -198,8 +198,7 @@ function openModal(i){
     modalMedia.innerHTML = `<video src="${p.media.src}" controls playsinline poster="${p.thumb}"
         onerror="this.closest('.modal__media').innerHTML='<span class=&quot;img-missing__label&quot; style=&quot;display:flex;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;gap:6px;&quot;>Add demo video<br><small>${p.media.src}</small></span>'"></video>`;
   } else if (p.media.type === 'gallery') {
-    // Multiple screenshots (e.g. a mobile app flow) — shown one at a
-    // time with clickable arrows + arrow-key navigation, not a scroll strip.
+    // Multiple screenshots (e.g. a mobile app flow)
     currentGallery = p.media.src;
     currentGalleryTitle = p.title;
     currentGalleryIndex = 0;
